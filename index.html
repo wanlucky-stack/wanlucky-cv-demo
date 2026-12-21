@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wanlucky.cv</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#07130d;color:#eafff1}
+main{max-width:880px;margin:0 auto;padding:64px 24px} .badge{display:inline-block;border:1px solid #2f7a4d;border-radius:999px;padding:6px 12px;color:#8ef0b3;font-size:14px}
+h1{font-size:clamp(44px,9vw,84px);line-height:1;margin:28px 0 12px;letter-spacing:-.04em}h1 span{color:#35d977}
+p.lead{font-size:20px;line-height:1.7;color:#b9d8c4;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+.card{background:#0c2116;border:1px solid #1d4630;border-radius:20px;padding:22px}.card h2{margin:0 0 10px;font-size:18px}.card p{margin:0;color:#a9cbb5;line-height:1.65}
+.big{font-size:38px;font-weight:800;color:#35d977;margin:8px 0}
+footer{margin-top:48px;color:#7fa58c;font-size:14px;line-height:1.7}
+</style></head><body><main>
+<span class="badge">Merry Shipmas · 参赛原型</span>
+<h1>wanlucky<span>.cv</span></h1>
+<p class="lead">一个把域名、到期日和正在做的事放在一页里的小站。先能打开、先能交，再慢慢长。</p>
+<section class="grid">
+<div class="card"><h2>黑客松提交倒计时</h2><div class="big" id="countdown">计算中…</div><p>截止：2026 年 12 月 21 日（周一）15:59，北京时间。</p></div>
+<div class="card"><h2>这个域名</h2><div class="big">.cv</div><p>2026 年 12 月 9 日注册，DNS 委派已生效；目前还没有指向站点的记录。推定一年期，到期约 2027 年 12 月 9 日（以 Ola 面板为准）。</p></div>
+<div class="card"><h2>正在做的事</h2><p>· Merry Shipmas 黑客松参赛中<br>· 给每个域名记到期日，提前提醒续费<br>· 把日常提醒和签到交给 AI 助手打理</p></div>
+</section>
+<footer>Built with Lotus, my AI assistant · Merry Shipmas 2026</footer>
+</main><script>
+const target=new Date('2026-12-21T15:59:00+08:00');
+function tick(){const ms=target-Date.now();const el=document.getElementById('countdown');
+if(ms<=0){el.textContent='已截止';return}
+const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+el.textContent=d+' 天 '+h+' 小时 '+m+' 分';}
+tick();setInterval(tick,60000);
+</script></body></html>
